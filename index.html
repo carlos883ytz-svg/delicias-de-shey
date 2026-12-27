@@ -172,6 +172,51 @@
   .cart-info { font-size: 12px; color: #F3DEC8; }
   .cart-info strong { font-size: 17px; display: block; color: #fff; }
   .cart-bar .btn-wa { width: auto; padding: 10px 15px; font-size: 13px; }
+  .wom-grid { margin: 0 14px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .wom-card {
+    padding: 12px 13px; border-radius: 14px; font-size: 12px; line-height: 1.45;
+    box-shadow: 0 3px 10px rgba(78,42,40,0.05);
+  }
+  .wom-ref {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border: 1.5px solid #F59E0B; color: #78350F;
+  }
+  .wom-photo {
+    background: linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%);
+    border: 1.5px solid #F472B6; color: #831843;
+  }
+  .wom-card strong.title { display: block; font-size: 13px; margin-bottom: 3px; }
+  .survey-box {
+    margin: 14px 14px 16px; padding: 15px 14px; border-radius: 16px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FDF4F6 100%);
+    border: 1.5px solid #EBC68C; text-align: center;
+    box-shadow: 0 4px 14px rgba(78,42,40,0.06);
+  }
+  .survey-box h4 { font-size: 14px; color: var(--brown-dark); margin-bottom: 4px; font-weight: 800; }
+  .survey-box p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .rate-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+  .rate-btn {
+    padding: 8px 0; border-radius: 9px; border: 1.5px solid var(--border);
+    background: #fff; color: var(--brown-dark); font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.12s;
+  }
+  .rate-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .survey-box textarea {
+    width: 100%; padding: 9px 10px; border-radius: 10px; border: 1.5px solid var(--border);
+    font-size: 12.5px; color: var(--brown-dark); background: var(--cream);
+    resize: vertical; min-height: 62px; margin-bottom: 9px; font-family: inherit;
+  }
+  .btn-survey {
+    width: 100%; background: linear-gradient(135deg, var(--brown) 0%, #6D3B38 100%);
+    color: #fff; border: none; border-radius: 11px; padding: 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 8px;
+  }
+  .btn-share {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; background: #FFF; color: var(--brown-dark);
+    border: 1.5px solid var(--gold); border-radius: 11px; padding: 10px;
+    font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+  }
   footer {
     text-align: center; font-size: 11px; color: var(--muted);
     padding: 4px 16px 22px; line-height: 1.55;
@@ -224,6 +269,22 @@
   .picked-chip button {
     background: none; border: none; color: #B91C1C; font-weight: 700; cursor: pointer; font-size: 13px;
   }
+
+  .link-box {
+    margin-top: 8px; padding: 7px 9px; border-radius: 10px;
+    background: rgba(255,255,255,0.75); border: 1px dashed #C89B54;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .link-box span {
+    font-size: 10.5px; color: #4E2A28; word-break: break-all; font-weight: 600;
+  }
+  .btn-copy {
+    flex-shrink: 0; border: none; border-radius: 8px; padding: 6px 10px;
+    background: #4E2A28; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .btn-copy:active { transform: scale(0.97); }
+  .wom-ref-top { margin: 0 14px 14px; }
+
 </style>
 </head>
 <body>
@@ -235,18 +296,23 @@
       <div class="badge-price">En ruta: S/ 6.50 c/u · Delivery desde 3 postres</div>
     </header>
 
-    <div class="delivery-notice">
-      <strong>⚠️ Aviso de entrega:</strong><br>
-      • <strong>Encuentro en nuestra ruta:</strong> sin costo adicional.<br>
-      • <strong>A domicilio (a la puerta de tu casa):</strong> se cobra costo de envío (delivery) según tu zona.
-    </div>
-
     <div class="section-title">🍰 Nuestros Postres (S/ 6.50 c/u · Encuentro en ruta)</div>
     <div class="menu-list" id="menu"></div>
 
     <div class="section-title">🔥 Promociones surtidas (3 o 5 postres)</div>
     <div class="menu-list" id="promos"></div>
     <div class="picked-promos" id="pickedPromos"></div>
+
+    <div class="wom-card wom-ref wom-ref-top">
+      <strong class="title">🎁 ¡Recomiéndanos y gana S/ 2.00!</strong>
+      Si un amigo o familiar pide diciendo <em>«Vengo de parte de [tu nombre]»</em>, <strong>tú recibes S/ 2.00 de descuento</strong> en tu próxima Promo de 3 o 5 <em>(aplica solo para quien nos recomienda)</em>.
+    </div>
+
+    <div class="delivery-notice">
+      <strong>⚠️ Aviso de entrega:</strong><br>
+      • <strong>Encuentro en nuestra ruta:</strong> sin costo adicional.<br>
+      • <strong>A domicilio (a la puerta de tu casa):</strong> se cobra costo de envío (delivery) según tu zona.
+    </div>
 
     <div class="pay-box">
       <h4>💳 ¿Cómo deseas pagar?</h4>
@@ -260,7 +326,6 @@
       <div class="cash-wrap" id="cashWrap">
         <label for="cashAmt">¿Con cuánto vas a pagar? (para llevar vuelto)</label>
         <input type="text" id="cashAmt" placeholder="Ej: S/ 20, S/ 50 o exacto">
-
       </div>
       <div style="margin-top:9px;padding:8px 10px;border-radius:8px;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;font-size:11.5px;line-height:1.4;">
         <strong>⚠️ Delivery a domicilio:</strong> se separa con el <strong>50% de adelanto</strong> (Yape) y el resto puedes cancelarlo por <strong>cualquier método de pago</strong>. Si pagas en efectivo, indica con cuánto para llevar tu vuelto.
@@ -281,6 +346,40 @@
       <p>¿Quieres separar tus postres antes de que se acaben?</p>
       <a class="btn-wa" href="https://wa.me/51931907379?text=Hola%20DELICIAS%20D%27SHEY%2C%20vi%20tu%20carta%20digital%20y%20quiero%20hacer%20un%20pedido%20%F0%9F%98%8A" target="_blank" rel="noopener">
         💬 Pedir por WhatsApp · 931 907 379
+      </a>
+    </div>
+
+    <div class="wom-grid">
+      <div class="wom-card wom-photo">
+        <strong class="title">📸 ¿Te encantó? ¡Compártelo y ayúdanos a crecer!</strong>
+        Sube una foto de tu postre a tus estados de WhatsApp o Instagram etiquetando a <strong>DELICIAS D'SHEY</strong>. ¡Somos emprendedores y tu apoyo recomendándonos significa muchísimo! 💛<br>
+        <strong>No olvides poner el link de nuestra carta</strong> cuando compartas tu foto:
+        <div class="link-box">
+          <span>https://carlos883ytz-svg.github.io/delicias-de-shey/</span>
+          <button type="button" class="btn-copy" id="btnCopyLink" onclick="copyMenuLink()">Copiar link</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="survey-box">
+      <h4>⭐ ¿Qué te pareció tu postre?</h4>
+      <p>Del 1 al 10, cuéntanos cuánto te gustó y qué nos recomiendas mejorar:</p>
+      <div class="rate-grid" id="rateGrid">
+        <button type="button" class="rate-btn" onclick="setRate(1,this)">1</button>
+        <button type="button" class="rate-btn" onclick="setRate(2,this)">2</button>
+        <button type="button" class="rate-btn" onclick="setRate(3,this)">3</button>
+        <button type="button" class="rate-btn" onclick="setRate(4,this)">4</button>
+        <button type="button" class="rate-btn" onclick="setRate(5,this)">5</button>
+        <button type="button" class="rate-btn" onclick="setRate(6,this)">6</button>
+        <button type="button" class="rate-btn" onclick="setRate(7,this)">7</button>
+        <button type="button" class="rate-btn" onclick="setRate(8,this)">8</button>
+        <button type="button" class="rate-btn" onclick="setRate(9,this)">9</button>
+        <button type="button" class="rate-btn" onclick="setRate(10,this)">10</button>
+      </div>
+      <textarea id="feedbackText" placeholder="Escribe tus recomendaciones, qué te encantó o qué no te gustó..."></textarea>
+      <button type="button" class="btn-survey" onclick="sendSurvey()">Enviar calificación por WhatsApp</button>
+      <a class="btn-share" href="https://wa.me/?text=%C2%A1Te%20recomiendo%20*DELICIAS%20D%27SHEY*!%20Sus%20tortas%20cuchareables%20son%20buenazas%20%F0%9F%8D%B0%20Mira%20la%20carta%20aqu%C3%AD%3A%20https%3A%2F%2Fcarlos883ytz-svg.github.io%2Fdelicias-de-shey%2F" target="_blank" rel="noopener">
+        💛 Recomendar a un familiar o amigo
       </a>
     </div>
 
@@ -379,7 +478,27 @@ function render() {
 
 function chgSingle(id, d) {
   singleCart[id] = Math.max(0, (singleCart[id] || 0) + d);
-  render();
+  let userRate = 0;
+function setRate(n, btn) {
+  userRate = n;
+  document.querySelectorAll(".rate-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function sendSurvey() {
+  const txt = document.getElementById("feedbackText").value.trim();
+  if (!userRate && !txt) {
+    alert("Por favor elige una calificación del 1 al 10 o escribe un comentario.");
+    return;
+  }
+  const msg = [
+    "⭐ *OPINIÓN DEL CLIENTE — DELICIAS D'SHEY*",
+    userRate ? `Calificación: *${userRate} / 10*` : "Calificación: (sin marcar)",
+    txt ? `Comentario / recomendación: ${txt}` : "Comentario: (ninguno)"
+  ].join("\n");
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+render();
 }
 
 function openPromo(promoId) {
@@ -487,6 +606,27 @@ function sendOrder() {
 }
 
 render();
+
+  function copyMenuLink() {
+    const url = "https://carlos883ytz-svg.github.io/delicias-de-shey/";
+    const btn = document.getElementById("btnCopyLink");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        btn.textContent = "¡Copiado! ✓";
+        setTimeout(() => btn.textContent = "Copiar link", 2000);
+      });
+    } else {
+      const inp = document.createElement("textarea");
+      inp.value = url;
+      document.body.appendChild(inp);
+      inp.select();
+      document.execCommand("copy");
+      document.body.removeChild(inp);
+      btn.textContent = "¡Copiado! ✓";
+      setTimeout(() => btn.textContent = "Copiar link", 2000);
+    }
+  }
+
 </script>
 </body>
 </html>
